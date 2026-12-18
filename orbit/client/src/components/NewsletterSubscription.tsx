@@ -1,0 +1,4 @@
+import {useEffect,useState} from 'react';
+import {api} from '../api';
+import {useAuth} from '../auth';
+export default function NewsletterSubscription({id}:{id:string}){const {user}=useAuth();const [sub,S]=useState<boolean|null>(null),[err,E]=useState(''),[busy,B]=useState(false);const path=`/newsletters/${id}/subscribe`;useEffect(()=>{S(null);if(user)api<{subscribed:boolean}>(path).then(v=>S(v.subscribed)).catch(e=>E(e.message));},[id,user]);if(!user)return null;return <div className="text-xs"><button className="btn !py-1 !px-2" disabled={busy||sub===null} onClick={async()=>{B(true);E('');try{await api(path,{method:sub?'DELETE':'POST'});S(!sub);}catch(e){E((e as Error).message);}finally{B(false);}}}>{sub===null?'Loading subscription…':sub?'Unsubscribe from emails':'Subscribe to newsletter'}</button>{err&&<p role="alert">{err}</p>}</div>}

@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { min-width: 320px; -webkit-text-size-adjust: 100%; }
+  body { @apply bg-ink text-white font-sans; margin: 0; min-width: 320px; overflow-x: hidden; }
+  img { max-width: 100%; }
+  label { @apply block text-xs text-neutral-300 mt-3 mb-1.5; }
+  input, textarea, select, button { font: inherit; }
+  input, textarea, select { min-width: 0; }
+  button { touch-action: manipulation; }
+}
+@layer components {
+  .card { @apply bg-card border border-line rounded-2xl shadow-2xl shadow-black/60; }
+  .btn { @apply bg-neutral-700 hover:bg-neutral-600 text-white text-xs font-semibold rounded-lg px-4 py-2 transition; }
+  .btn-ember { @apply bg-ember text-white text-sm font-bold rounded-xl px-4 py-3 w-full; }
+  .field { @apply w-full bg-[#141416] border border-line rounded-xl px-3 py-3 text-sm text-white placeholder:text-neutral-500 focus:outline-none focus:border-violet-500; }
+}
+#root { min-height: 100vh; }
+main { width: 100%; min-width: 0; }
+.card, form, section, article { min-width: 0; }
+p, h1, h2, h3, b, span { overflow-wrap: anywhere; }
+input[type="datetime-local"] { min-width: 0; width: 100%; }
+button, a { -webkit-tap-highlight-color: transparent; }
+@media (max-width: 640px) {
+  .shell-nav { gap: .9rem; padding-bottom: .35rem; overflow-x: auto; white-space: nowrap; scrollbar-width: none; }
+  .shell-nav::-webkit-scrollbar { display: none; }
+  .shell-main { margin-top: 1.5rem !important; }
+  .shell-main h1 { line-height: 1.15; }
+  .responsive-stack { flex-direction: column; align-items: stretch; }
+  .responsive-stack > * { width: 100%; }
+  .responsive-grid-1 { grid-template-columns: minmax(0, 1fr) !important; }
+  .mobile-full { width: 100% !important; }
+  .mobile-card { padding: 1rem !important; }
+}
+@media (max-width: 380px) {
+  .field { padding: .65rem .7rem; font-size: .8125rem; }
+  .btn { padding-left: .75rem; padding-right: .75rem; }
+}
