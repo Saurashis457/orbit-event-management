@@ -23,7 +23,7 @@ export default function AuthPage({ mode }: { mode: "login" | "signup" }) {
   return (
     <div className="min-h-screen grid md:grid-cols-2 bg-ink">
       <div className="relative hidden md:flex items-end p-8 overflow-hidden bg-blue-950">
-        <img src="/images/auth-bg.jpg" alt="" className="absolute inset-0 w-full h-full object-cover" />
+        <img src="/images/pexels-antonbru-954623.jpg" alt="" className="absolute inset-0 w-full h-full object-cover" />
         <p className="absolute top-5 left-7 text-neutral-400 font-semibold">Orbit</p>
         <h1 className="relative text-7xl font-extrabold leading-[.95]">
           <span className="bg-gradient-to-r from-red-600 to-pink-500 bg-clip-text text-transparent pb-1 inline-block">Discover</span><br />Host<br />Create
