@@ -13,7 +13,7 @@ export async function api<T>(path: string, opts: ApiOptions = {}): Promise<T> {
 
   let response: Response;
   try {
-    response = await fetch(`/api${path}`, {
+    response = await fetch(`${import.meta.env.VITE_API_URL || ""}/api${path}`, {
       method: opts.method ?? (opts.body !== undefined ? "POST" : "GET"),
       headers,
       body: opts.body !== undefined ? JSON.stringify(opts.body) : undefined,
